@@ -131,7 +131,7 @@ export function calculateAttack(character: CharacterData, itemValue: string): At
       multiplier: 10,
       isSpecial: true,
       flow,
-      message: `${character.name} -> 특수 아이템 [${item}] 을 사용한 공격! 공격력 10배 증가 (피해량: ${damage})`,
+      message: `${item}을 사용한 특수 공격을 합니다.\n공격력이 10배 증가합니다.\n총 피해량 ${damage}을 입혔습니다.`,
     };
   }
 
@@ -146,7 +146,7 @@ export function calculateAttack(character: CharacterData, itemValue: string): At
       multiplier: 2,
       isSpecial: false,
       flow,
-      message: `${character.name} -> [${item}] 을 사용한 공격! 공격력 2배 증가 (피해량: ${damage})`,
+      message: `${item}을 사용한 일반 공격을 합니다.\n공격력이 2배 증가합니다.\n총 피해량 ${damage}을 입혔습니다.`,
     };
   }
 
@@ -155,7 +155,7 @@ export function calculateAttack(character: CharacterData, itemValue: string): At
     multiplier: 1,
     isSpecial: false,
     flow,
-    message: `${character.name} -> 일반 공격! (피해량 ${baseDamage})`,
+    message: `아이템 없이 일반 공격을 합니다.\n공격력이 1배 증가합니다.\n총 피해량 ${baseDamage}을 입혔습니다.`,
   };
 }
 

@@ -74,7 +74,7 @@ export default function AttackModal({ character, onClose, onRunAttack }: AttackM
           ) : null}
 
           {result ? (
-            <div className="rounded-md bg-white/85 px-3 py-3 text-sm font-semibold text-stone-950">
+            <div className="whitespace-pre-line rounded-md bg-white/85 px-3 py-3 text-sm font-semibold leading-6 text-stone-950">
               {result}
             </div>
           ) : null}

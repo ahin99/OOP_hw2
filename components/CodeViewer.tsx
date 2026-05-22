@@ -71,7 +71,7 @@ export default function CodeViewer({ view }: CodeViewerProps) {
 
           <section className="rounded-md border border-stone-800 bg-stone-900 p-4">
             <h3 className="mb-2 text-sm font-semibold text-stone-300">Result</h3>
-            <p className="break-words text-sm leading-6 text-stone-100">{view.result || "-"}</p>
+            <p className="whitespace-pre-line break-words text-sm leading-6 text-stone-100">{view.result || "-"}</p>
           </section>
         </div>
       </div>
