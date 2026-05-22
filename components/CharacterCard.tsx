@@ -52,11 +52,6 @@ export default function CharacterCard({ character, onAttack, onLevelUp, onDelete
         <Trash2 size={16} aria-hidden="true" />
         delete character
       </button>
-      {character.statusMessage ? (
-        <div className="mt-3 whitespace-pre-line rounded-md bg-white/85 px-3 py-3 text-sm font-semibold leading-6 text-stone-950">
-          {character.statusMessage}
-        </div>
-      ) : null}
     </article>
   );
 }

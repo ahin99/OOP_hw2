@@ -20,7 +20,6 @@ export type CharacterData = {
   level: number;
   power: number;
   profileTone: string;
-  statusMessage?: string;
 };
 
 export type CodeViewState = {

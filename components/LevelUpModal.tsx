@@ -7,12 +7,13 @@ import type { CharacterData } from "@/lib/types";
 type LevelUpModalProps = {
   character: CharacterData;
   onClose: () => void;
-  onLevelUp: (character: CharacterData, value: number) => void;
+  onLevelUp: (character: CharacterData, value: number) => string;
 };
 
 export default function LevelUpModal({ character, onClose, onLevelUp }: LevelUpModalProps) {
   const [value, setValue] = useState("1");
   const [error, setError] = useState("");
+  const [result, setResult] = useState("");
   const style = getDormStyle(character.dorm);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -24,7 +25,8 @@ export default function LevelUpModal({ character, onClose, onLevelUp }: LevelUpM
       return;
     }
 
-    onLevelUp(character, parsedValue);
+    const message = onLevelUp(character, parsedValue);
+    setResult(message);
   }
 
   return (
@@ -67,6 +69,12 @@ export default function LevelUpModal({ character, onClose, onLevelUp }: LevelUpM
           </label>
 
           {error ? <p className="rounded-md bg-white/80 px-3 py-2 text-sm font-semibold text-red-700">{error}</p> : null}
+
+          {result ? (
+            <div className="whitespace-pre-line rounded-md bg-white/85 px-3 py-3 text-sm font-semibold leading-6 text-stone-950">
+              {result}
+            </div>
+          ) : null}
 
           <button
             type="submit"

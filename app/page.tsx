@@ -104,7 +104,6 @@ export default function Home() {
           ? {
               ...item,
               level: afterLevel,
-              statusMessage: result,
             }
           : item,
       ),
@@ -116,7 +115,8 @@ export default function Home() {
       result,
       flow: ["Character.level_up(value)"],
     });
-    closeLevelUpModal();
+
+    return result;
   }
 
   function openDeleteModal(character: CharacterData) {
