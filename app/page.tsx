@@ -90,10 +90,10 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-stone-100 text-stone-950">
-      <div className="grid min-h-screen grid-cols-1 gap-0 xl:grid-cols-[25%_45%_30%]">
+    <main className="min-h-screen bg-stone-100 text-stone-950 xl:h-screen xl:overflow-hidden">
+      <div className="grid min-h-screen grid-cols-1 gap-0 xl:h-screen xl:min-h-0 xl:grid-cols-[25%_45%_30%]">
         <InheritancePanel onCreate={openCreateModal} />
-        <section className="relative min-h-[720px] border-y border-stone-300 bg-stone-50 xl:border-x xl:border-y-0">
+        <section className="relative min-h-[720px] overflow-hidden border-y border-stone-300 bg-stone-50 xl:min-h-0 xl:border-x xl:border-y-0">
           <CharacterBoard
             characters={characters}
             slotCount={slotCount}

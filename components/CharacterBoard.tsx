@@ -9,11 +9,11 @@ type CharacterBoardProps = {
 
 export default function CharacterBoard({ characters, slotCount, onAttack }: CharacterBoardProps) {
   return (
-    <div className="flex h-full min-h-[720px] flex-col">
-      <div className="border-b border-stone-300 px-5 py-4">
+    <div className="flex h-full min-h-[720px] flex-col xl:min-h-0">
+      <div className="shrink-0 border-b border-stone-300 px-5 py-4">
         <h2 className="text-lg font-semibold tracking-normal">Character Slots</h2>
       </div>
-      <div className="thin-scrollbar flex-1 overflow-y-auto p-5">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {Array.from({ length: slotCount }).map((_, index) => {
             const character = characters[index];
