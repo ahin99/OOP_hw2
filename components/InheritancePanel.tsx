@@ -1,4 +1,7 @@
-import { GitBranch, Plus } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { FileText, GitBranch, Plus, X } from "lucide-react";
 import { classDefaults, classOrder, getDormStyle } from "@/lib/characterRules";
 import type { CharacterClass } from "@/lib/types";
 
@@ -7,6 +10,7 @@ type InheritancePanelProps = {
 };
 
 export default function InheritancePanel({ onCreate }: InheritancePanelProps) {
+  const [isUmlOpen, setIsUmlOpen] = useState(false);
   const children = classOrder.filter((className) => className !== "Character");
 
   return (
@@ -14,6 +18,16 @@ export default function InheritancePanel({ onCreate }: InheritancePanelProps) {
       <div className="flex items-center gap-3 border-b border-stone-300 px-5 py-4">
         <GitBranch size={20} aria-hidden="true" />
         <h1 className="text-lg font-semibold tracking-normal">Class Structure</h1>
+      </div>
+      <div className="border-b border-stone-300 px-5 py-4">
+        <button
+          type="button"
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-semibold text-stone-900 transition hover:border-stone-500 hover:bg-white"
+          onClick={() => setIsUmlOpen(true)}
+        >
+          <FileText size={16} aria-hidden="true" />
+          전체 UML Diagram 보기
+        </button>
       </div>
       <div className="thin-scrollbar flex-1 overflow-y-auto px-4 py-5">
         <ClassNode classNameValue="Character" onCreate={onCreate} />
@@ -25,7 +39,33 @@ export default function InheritancePanel({ onCreate }: InheritancePanelProps) {
           ))}
         </div>
       </div>
+      {isUmlOpen ? <UmlDiagramModal onClose={() => setIsUmlOpen(false)} /> : null}
     </aside>
+  );
+}
+
+function UmlDiagramModal({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4">
+      <section className="flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-md bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-stone-300 px-4 py-3">
+          <h2 className="text-base font-semibold tracking-normal">전체 UML Diagram</h2>
+          <button
+            type="button"
+            className="flex size-9 items-center justify-center rounded-md text-stone-700 transition hover:bg-stone-100 hover:text-stone-950"
+            onClick={onClose}
+            aria-label="UML Diagram 창 닫기"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <iframe
+          className="h-full w-full flex-1 bg-stone-100"
+          src="/uml-diagram.pdf#toolbar=1&navpanes=0"
+          title="전체 UML Diagram PDF"
+        />
+      </section>
+    </div>
   );
 }
 
