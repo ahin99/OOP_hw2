@@ -58,3 +58,18 @@ def attack(self, item=None):
     else:
         print(f"{self.name} -> 일반 공격!")`;
 }
+
+export function levelUpSnippet(value: number) {
+  return `def level_up(self, value=1):
+    if value <= 0:
+        print("(오류!) 레벨 업은 양수만 가능합니다.")
+    else:
+        self.__level += value
+        print(f"[레벨 업!] {self.__name} -> {value} 레벨 증가, 총 {self.__level}레벨이 되었습니다.")
+
+level_up(${value})`;
+}
+
+export function levelUpResult(beforeLevel: number, afterLevel: number, increasedLevel: number) {
+  return `${beforeLevel} 레벨에서 ${afterLevel} 레벨이 되었습니다.\n총 ${increasedLevel} 증가했습니다.`;
+}

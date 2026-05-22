@@ -20,11 +20,12 @@ export type CharacterData = {
   level: number;
   power: number;
   profileTone: string;
+  statusMessage?: string;
 };
 
 export type CodeViewState = {
   className: CharacterClass | null;
-  methodName: "__init__()" | "attack()" | null;
+  methodName: "__init__()" | "attack()" | "level_up(value)" | null;
   code: string;
   result: string;
   flow: string[];

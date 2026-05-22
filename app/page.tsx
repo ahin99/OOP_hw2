@@ -5,9 +5,17 @@ import AttackModal from "@/components/AttackModal";
 import CharacterBoard from "@/components/CharacterBoard";
 import CodeViewer from "@/components/CodeViewer";
 import CreateCharacterModal from "@/components/CreateCharacterModal";
+import DeleteCharacterModal from "@/components/DeleteCharacterModal";
 import InheritancePanel from "@/components/InheritancePanel";
+import LevelUpModal from "@/components/LevelUpModal";
 import { calculateAttack, createCharacterId } from "@/lib/characterRules";
-import { attackSnippet, constructorResult, constructorSnippet } from "@/lib/codeSnippets";
+import {
+  attackSnippet,
+  constructorResult,
+  constructorSnippet,
+  levelUpResult,
+  levelUpSnippet,
+} from "@/lib/codeSnippets";
 import type { CharacterClass, CharacterData, CodeViewState } from "@/lib/types";
 
 const initialCodeView: CodeViewState = {
@@ -24,6 +32,8 @@ export default function Home() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterData | null>(null);
   const [isAttackModalOpen, setIsAttackModalOpen] = useState(false);
+  const [levelUpCharacter, setLevelUpCharacter] = useState<CharacterData | null>(null);
+  const [deleteCharacter, setDeleteCharacter] = useState<CharacterData | null>(null);
   const [codeView, setCodeView] = useState<CodeViewState>(initialCodeView);
 
   const slotCount = useMemo(() => Math.max(6, characters.length), [characters.length]);
@@ -75,6 +85,62 @@ export default function Home() {
     setSelectedCharacter(null);
   }
 
+  function openLevelUpModal(character: CharacterData) {
+    setLevelUpCharacter(character);
+  }
+
+  function closeLevelUpModal() {
+    setLevelUpCharacter(null);
+  }
+
+  function runLevelUp(character: CharacterData, value: number) {
+    const beforeLevel = character.level;
+    const afterLevel = beforeLevel + value;
+    const result = levelUpResult(beforeLevel, afterLevel, value);
+
+    setCharacters((current) =>
+      current.map((item) =>
+        item.id === character.id
+          ? {
+              ...item,
+              level: afterLevel,
+              statusMessage: result,
+            }
+          : item,
+      ),
+    );
+    setCodeView({
+      className: character.className,
+      methodName: "level_up(value)",
+      code: levelUpSnippet(value),
+      result,
+      flow: ["Character.level_up(value)"],
+    });
+    closeLevelUpModal();
+  }
+
+  function openDeleteModal(character: CharacterData) {
+    setDeleteCharacter(character);
+  }
+
+  function closeDeleteModal() {
+    setDeleteCharacter(null);
+  }
+
+  function removeCharacter(character: CharacterData) {
+    setCharacters((current) => current.filter((item) => item.id !== character.id));
+
+    if (selectedCharacter?.id === character.id) {
+      closeAttackModal();
+    }
+
+    if (levelUpCharacter?.id === character.id) {
+      closeLevelUpModal();
+    }
+
+    closeDeleteModal();
+  }
+
   function runAttack(character: CharacterData, item: string) {
     const outcome = calculateAttack(character, item);
 
@@ -98,6 +164,8 @@ export default function Home() {
             characters={characters}
             slotCount={slotCount}
             onAttack={openAttackModal}
+            onLevelUp={openLevelUpModal}
+            onDelete={openDeleteModal}
           />
           {isCreateModalOpen && selectedClass ? (
             <CreateCharacterModal
@@ -111,6 +179,20 @@ export default function Home() {
               character={selectedCharacter}
               onClose={closeAttackModal}
               onRunAttack={runAttack}
+            />
+          ) : null}
+          {levelUpCharacter ? (
+            <LevelUpModal
+              character={levelUpCharacter}
+              onClose={closeLevelUpModal}
+              onLevelUp={runLevelUp}
+            />
+          ) : null}
+          {deleteCharacter ? (
+            <DeleteCharacterModal
+              character={deleteCharacter}
+              onCancel={closeDeleteModal}
+              onDelete={removeCharacter}
             />
           ) : null}
         </section>

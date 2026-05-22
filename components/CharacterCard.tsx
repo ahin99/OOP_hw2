@@ -1,4 +1,4 @@
-import { Swords } from "lucide-react";
+import { Swords, Trash2, TrendingUp } from "lucide-react";
 import ProfileAvatar from "@/components/ProfileAvatar";
 import { getDormStyle } from "@/lib/characterRules";
 import type { CharacterData } from "@/lib/types";
@@ -6,9 +6,11 @@ import type { CharacterData } from "@/lib/types";
 type CharacterCardProps = {
   character: CharacterData;
   onAttack: (character: CharacterData) => void;
+  onLevelUp: (character: CharacterData) => void;
+  onDelete: (character: CharacterData) => void;
 };
 
-export default function CharacterCard({ character, onAttack }: CharacterCardProps) {
+export default function CharacterCard({ character, onAttack, onLevelUp, onDelete }: CharacterCardProps) {
   const style = getDormStyle(character.dorm);
 
   return (
@@ -34,6 +36,27 @@ export default function CharacterCard({ character, onAttack }: CharacterCardProp
         <Swords size={16} aria-hidden="true" />
         attack
       </button>
+      <button
+        type="button"
+        className="mt-2 flex w-full items-center justify-center gap-2 rounded-md bg-white/85 px-3 py-2 text-sm font-semibold text-stone-950 transition hover:bg-white"
+        onClick={() => onLevelUp(character)}
+      >
+        <TrendingUp size={16} aria-hidden="true" />
+        level up
+      </button>
+      <button
+        type="button"
+        className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-white/45 bg-transparent px-3 py-2 text-sm font-semibold transition hover:bg-white/15"
+        onClick={() => onDelete(character)}
+      >
+        <Trash2 size={16} aria-hidden="true" />
+        delete character
+      </button>
+      {character.statusMessage ? (
+        <div className="mt-3 whitespace-pre-line rounded-md bg-white/85 px-3 py-3 text-sm font-semibold leading-6 text-stone-950">
+          {character.statusMessage}
+        </div>
+      ) : null}
     </article>
   );
 }

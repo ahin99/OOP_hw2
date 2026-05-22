@@ -5,9 +5,17 @@ type CharacterBoardProps = {
   characters: CharacterData[];
   slotCount: number;
   onAttack: (character: CharacterData) => void;
+  onLevelUp: (character: CharacterData) => void;
+  onDelete: (character: CharacterData) => void;
 };
 
-export default function CharacterBoard({ characters, slotCount, onAttack }: CharacterBoardProps) {
+export default function CharacterBoard({
+  characters,
+  slotCount,
+  onAttack,
+  onLevelUp,
+  onDelete,
+}: CharacterBoardProps) {
   return (
     <div className="flex h-full min-h-[720px] flex-col xl:min-h-0">
       <div className="shrink-0 border-b border-stone-300 px-5 py-4">
@@ -19,7 +27,13 @@ export default function CharacterBoard({ characters, slotCount, onAttack }: Char
             const character = characters[index];
 
             return character ? (
-              <CharacterCard key={character.id} character={character} onAttack={onAttack} />
+              <CharacterCard
+                key={character.id}
+                character={character}
+                onAttack={onAttack}
+                onLevelUp={onLevelUp}
+                onDelete={onDelete}
+              />
             ) : (
               <EmptySlot key={`slot-${index}`} index={index + 1} />
             );
